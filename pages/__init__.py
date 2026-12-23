@@ -15,7 +15,7 @@ from core.spatial_detector import SpatialDetectorConfig
 
 
 def inject_custom_css() -> None:
-    """Apply dark scientific theme styling."""
+    """Apply dark scientific theme and responsive mobile/tablet/desktop styling."""
     st.markdown(
         f"""
         <style>
@@ -23,12 +23,41 @@ def inject_custom_css() -> None:
             background-color: {config.THEME["bg_primary"]};
             color: {config.THEME["text_primary"]};
         }}
+        .block-container {{
+            padding-top: 1.5rem;
+            padding-bottom: 2rem;
+            max-width: 1400px;
+        }}
+        .stButton > button, .stDownloadButton > button {{
+            min-height: 44px;
+            border-radius: 8px;
+        }}
+        [data-testid="stDataFrame"] {{
+            overflow-x: auto;
+        }}
         .cs-card {{
             background-color: {config.THEME["bg_card"]};
             border: 1px solid {config.THEME["border"]};
             border-radius: 8px;
             padding: 1rem 1.2rem;
             margin-bottom: 0.85rem;
+        }}
+        @media (max-width: 768px) {{
+            .block-container {{
+                padding-left: 0.85rem;
+                padding-right: 0.85rem;
+                padding-top: 1rem;
+            }}
+            h1 {{
+                font-size: 1.5rem !important;
+            }}
+            h2, h3 {{
+                font-size: 1.15rem !important;
+            }}
+            [data-testid="column"] {{
+                width: 100% !important;
+                flex: 1 1 100% !important;
+            }}
         }}
         .cs-badge-syn {{
             background-color: rgba(245, 158, 11, 0.18);

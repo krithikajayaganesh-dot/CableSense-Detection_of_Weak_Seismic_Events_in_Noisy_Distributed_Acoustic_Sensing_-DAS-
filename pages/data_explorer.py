@@ -13,6 +13,7 @@ from core.data_loader import (
     load_hdf5,
     load_npy,
     load_npz,
+    load_real_sample_dataset,
     load_sample_dataset,
 )
 from core.data_validator import validate_das_dataset
@@ -130,10 +131,18 @@ def render() -> None:
                     st.error(f"Failed to load file: {exc}")
 
     with tab_sample:
-        st.write("Load the built-in 128-channel x 30s synthetic DAS sample stored in `data/sample/`.")
-        if st.button("Reset to Built-in Sample Dataset"):
+        st.write("Load the built-in 128-channel x 30s synthetic DAS sample stored in `data/sample/`, or the real-life Ridgecrest North M2.67 earthquake DAS excerpt (`data/real/`).")
+        col_s1, col_s2 = st.columns(2)
+        if col_s1.button("Reset to Built-in Sample Dataset (SYNTHETIC)", use_container_width=True):
             set_new_raw_dataset(load_sample_dataset())
             st.success("Loaded built-in synthetic sample dataset.")
+        if col_s2.button("Load Real Ridgecrest M2.67 DAS Excerpt (REAL)", type="primary", use_container_width=True):
+            real_ds = load_real_sample_dataset()
+            if real_ds is not None:
+                set_new_raw_dataset(real_ds)
+                st.success("Loaded REAL Ridgecrest North M2.67 earthquake DAS excerpt (256 ch x 45s @ 100 Hz).")
+            else:
+                st.warning("Real excerpt file not found in data/real/.")
 
     st.divider()
     ds = get_active_dataset()

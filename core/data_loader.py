@@ -104,7 +104,7 @@ def _extract_rate_and_spacing_from_attrs(
                 except (TypeError, ValueError):
                     pass
 
-    for key in ("dx", "channel_spacing", "channel_spacing_m", "gauge_length", "spatial_sampling"):
+    for key in ("dx", "dx_m", "channel_spacing", "channel_spacing_m", "gauge_length", "spatial_sampling"):
         if key in lower_map:
             try:
                 val = float(lower_map[key][1])
@@ -474,4 +474,23 @@ def load_sample_dataset() -> DASDataset:
     ds.metadata["simulation_disclaimer"] = (
         "SYNTHETIC SAMPLE DATA: Controlled simulation for platform verification, not real field data."
     )
+    return ds
+
+
+def load_real_sample_dataset() -> Optional[DASDataset]:
+    """Load the bundled real-life Ridgecrest North M2.67 DAS earthquake excerpt if present."""
+    real_path = config.DATA_DIR / "real" / "ridgecrest_ci37280444_excerpt.npz"
+    if not real_path.exists():
+        return None
+    ds = load_npz(
+        real_path,
+        sampling_rate_hz=100.0,
+        channel_spacing_m=8.0,
+        source_name="Ridgecrest North M2.67 (ci37280444, REAL)",
+    )
+    ds.data_category = "REAL"
+    ds.units = "microstrain/s"
+    ds.metadata["event_id"] = "ci37280444"
+    ds.metadata["magnitude_ml"] = 2.67
+    ds.metadata["catalog_origin_in_excerpt_s"] = 15.0
     return ds

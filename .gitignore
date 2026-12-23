@@ -36,6 +36,8 @@ Thumbs.db
 
 # Large binary / generated data
 data/sample/*.npz
+data/real/*.h5
+data/real/*.hdf5
 data/processed/
 exports/plots/*.html
 exports/reports/*.json

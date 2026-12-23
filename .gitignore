@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# Pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDEs
+.idea/
+.vscode/
+*.suo
+*.user
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large binary / generated data
+data/sample/*.npz
+data/processed/
+exports/plots/*.html
+exports/reports/*.json
+exports/reports/*.csv
+
+# Keep exports structure but not large files
+!exports/plots/.gitkeep
+!exports/reports/.gitkeep
+!data/sample/.gitkeep
+!data/processed/.gitkeep

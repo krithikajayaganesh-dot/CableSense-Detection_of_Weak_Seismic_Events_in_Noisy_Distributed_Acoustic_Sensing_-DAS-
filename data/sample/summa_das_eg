@@ -1,0 +1,50 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+# 1. Define acquisition parameters
+num_channels = 200      # Spatial channels along the fiber (e.g., 1 channel = 1 meter)
+num_samples = 1000      # Time samples (e.g., 1 second at 1000 Hz)
+fs = 1000.0             # Sampling frequency in Hz
+dx = 1.0                # Spatial spacing in meters
+
+# Create time and distance axes
+t = np.arange(num_samples) / fs
+x = np.arange(num_channels) * dx
+
+# 2. Initialize the DAS matrix (Channels x Time) with background optical/thermal noise
+np.random.seed(42)
+das_matrix = np.random.normal(0, 0.2, size=(num_channels, num_samples))
+
+# 3. Simulate a moving acoustic event (e.g., a car driving along the fiber at 25 m/s)
+velocity = 25.0         # Speed in m/s
+frequency = 40.0        # Acoustic vibration frequency in Hz
+
+for i, dist in enumerate(x):
+    # Arrival time of the source at channel i
+    t_arrival = dist / velocity
+    
+    # Create a localized pulse (Gaussian envelope * sine wave)
+    envelope = np.exp(-((t - t_arrival) ** 2) / (2 * 0.05 ** 2))
+    signal = 1.5 * envelope * np.sin(2 * np.pi * frequency * (t - t_arrival))
+    
+    # Add the signal to the channel row
+    das_matrix[i, :] += signal
+
+print(f"DAS Matrix Shape: {das_matrix.shape} (Channels, Time Samples)")
+
+# 4. Visualize the Waterfall (Spatiotemporal) Plot
+plt.figure(figsize=(10, 6))
+plt.imshow(
+    das_matrix,
+    aspect='auto',
+    cmap='seismic',
+    extent=[t[0], t[-1], x[-1], x[0]],  # Time on X-axis, Distance on Y-axis
+    vmin=-1.5,
+    vmax=1.5
+)
+plt.colorbar(label='Strain / Phase Rate (rad/s)')
+plt.xlabel('Time (s)')
+plt.ylabel('Distance along fiber (m)')
+plt.title('Synthetic DAS Waterfall Plot')
+plt.tight_layout()
+plt.show()
